@@ -1,0 +1,185 @@
+/* =====================================================
+   HEADER: floating pill + search
+   Loaded by Navbar.jsx (after index.css, so these rules win)
+   ===================================================== */
+
+.nav__inner {
+  gap: 12px;
+}
+
+/* nothing in the header should ever wrap onto two lines */
+.logo,
+.nav__links a,
+.nav__order,
+.nav-search__cancel {
+  white-space: nowrap;
+}
+.logo,
+.nav__links,
+.nav__actions {
+  flex-shrink: 0;
+}
+
+/* ---------- Search box ---------- */
+.nav-search {
+  flex: 1 1 240px;
+  max-width: 360px;
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s, max-width 0.35s var(--ease);
+}
+.nav-search:focus-within {
+  max-width: 440px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.nav-search__icon {
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.nav-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* 16px stops iPhone zooming in on focus */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.nav-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.nav-search input::-webkit-search-cancel-button,
+.nav-search input::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+.nav-search__clear {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.nav-search__clear:hover {
+  color: var(--text);
+}
+.nav-search__kbd {
+  flex-shrink: 0;
+}
+.nav-search__cancel {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+/* theme switch inside the ☰ menu (phones only, rendered by JS) */
+.nav__theme-mobile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  text-align: left;
+}
+
+/* ---------- Responsive header ---------- */
+
+/* wide monitors: a wider pill */
+@media (min-width: 1440px) {
+  .nav__inner {
+    max-width: 1280px;
+  }
+}
+@media (min-width: 1920px) {
+  .nav__inner {
+    max-width: 1480px;
+  }
+}
+
+/* laptops: drop the duplicate "Order now" button (Menu link + hero CTA cover it) */
+@media (max-width: 1280px) {
+  .nav__order {
+    display: none;
+  }
+  .nav__links a {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 1080px) {
+  .nav__links a {
+    padding: 8px 8px;
+    font-size: 0.94rem;
+  }
+}
+
+/* tablets: links go into ☰, search fills the header */
+@media (max-width: 960px) {
+  .nav-search,
+  .nav-search:focus-within {
+    max-width: none;
+  }
+}
+
+/* phones */
+@media (max-width: 600px) {
+  .nav {
+    padding: 10px 0;
+  }
+  .nav__inner {
+    width: calc(100% - 20px);
+    padding: 6px 6px 6px 12px;
+    gap: 8px;
+  }
+  .nav .icon-btn,
+  .nav .burger {
+    width: 40px;
+    height: 40px;
+  }
+  .nav__actions {
+    gap: 6px;
+  }
+  .nav--searching .nav__inner {
+    padding-left: 6px;
+  }
+  .nav--searching .nav-search {
+    flex: 1;
+    margin-left: 0;
+    height: 40px;
+  }
+  .nav__links {
+    top: 72px;
+    left: 10px;
+    right: 10px;
+  }
+  .nav .logo {
+    font-size: 1.2rem;
+  }
+  .nav .logo__mark {
+    width: 30px;
+    height: 30px;
+  }
+}
